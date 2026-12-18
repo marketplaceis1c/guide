@@ -8,6 +8,10 @@ on:
     - cron: "0 0 * * *"   # 03:00 по Москве (время в cron — UTC)
   workflow_dispatch:
     inputs:
+      bootstrap_history:
+        description: "Первая публикация: взять историю с прежнего сайта"
+        type: boolean
+        default: false
       force:
         description: "Публиковать, даже если разделов/картинок стало намного меньше"
         type: boolean
@@ -25,6 +29,7 @@ concurrency:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -48,7 +53,9 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Проверка и подготовка сайта
-        run: python tools/check_and_prepare.py "${{ steps.pages.outputs.base_url }}" ${{ inputs.force && '--force' || '' }}
+        env:
+          HISTORY_SITE_URL: ${{ inputs.bootstrap_history && 'https://emple1.github.io/marketplace-guide' || steps.pages.outputs.base_url }}
+        run: python tools/check_and_prepare.py "$HISTORY_SITE_URL" ${{ inputs.force && '--force' || '' }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
