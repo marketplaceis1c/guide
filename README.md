@@ -2,9 +2,10 @@
 
 Генератор клиентской инструкции по модулю «Управление маркетплейсами на 1С». Текст ведётся в общем
 Google Doc; скрипт сборки превращает его в веб-страницу с навигацией, поиском и фильтром по маркетплейсу,
-а также в файл Word. Сайт пересобирается автоматически каждую ночь.
+а также в файл Word. GitHub Actions ежедневно скачивает актуальный Google Doc, пересобирает сайт и обновляет файл Word.
 
-- Сайт: https://emple1.github.io/marketplace-guide/
+- [Руководство на GitHub Pages](https://marketplaceis1c.github.io/guide/)
+- [Журнал публикаций GitHub Actions](https://github.com/marketplaceis1c/guide/actions/workflows/publish.yml)
 - Источник текста: Google Doc (ссылка — `config.json` → `google_doc`)
 - Матрица функционала: Google Таблица (`config.json` → `matrix_sheet`)
 
@@ -404,7 +405,7 @@ python -m http.server 8766 --directory dist/web
 
 Workflow `.github/workflows/publish.yml`:
 
-- **Запуск:** по расписанию `cron: "0 0 * * *"` (03:00 МСК; GitHub обычно запускает с задержкой) и
+- **Запуск:** по расписанию `cron: "0 0 * * *"` (03:00 МСК, 05:00 по Екатеринбургу; возможна задержка запуска) и
   вручную — Actions → «Публикация инструкции» → Run workflow.
 - **Шаги:** установка зависимостей → `python build.py` → `tools/check_and_prepare.py` →
   `upload-pages-artifact` → `deploy-pages`.
