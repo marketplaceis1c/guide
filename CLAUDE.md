@@ -5,8 +5,8 @@
 
 ## Ссылки
 
-- Сайт: https://emple1.github.io/marketplace-guide/
-- Репозиторий: https://github.com/Emple1/marketplace-guide (публичный — бесплатный GitHub Pages
+- Сайт: https://marketplaceis1c.github.io/guide/
+- Репозиторий: https://github.com/marketplaceis1c/guide (публичный — бесплатный GitHub Pages
   работает только с публичными), ветка `main`
 - Google Doc (источник): https://docs.google.com/document/d/11anaRyEBq1x_Q3e3W04CKyGhtZZDfacE/edit
 - Матрица функционала: https://docs.google.com/spreadsheets/d/1SHhIj1QCvhX0kYCxw2Q2WWchI0J917sMr8hqdl9rm2Q/edit
@@ -48,7 +48,7 @@
 - В bash-heredoc последовательности `\b`, `\x89` и т. п. превращаются в управляющие символы —
   код с обратными слэшами писать во временный файл через Write.
 - `gh` на компьютере не установлен: публикацию запускать кнопкой Run workflow на GitHub,
-  состояние запусков — через `https://api.github.com/repos/Emple1/marketplace-guide/actions/runs`.
+  состояние запусков — через `https://api.github.com/repos/marketplaceis1c/guide/actions/runs`.
 - Проверка в браузере: `python -m http.server` по `dist/web` или `site/` (через `file://` не работает `fetch`).
   В скрытой панели браузера `IntersectionObserver` и анимации приостанавливаются — прокрутку проверять
   через `dispatchEvent(new Event('scroll'))` или после скриншота.
